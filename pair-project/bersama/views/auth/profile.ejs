@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="panel narrow">
+  <h1>Profil saya</h1>
+  <% if (errors.length) { %><ul class="errors"><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul><% } %>
+  <p>Peran: <strong><%= profile.role === 'seller' ? 'Penyedia jasa' : 'Pembeli jasa' %></strong></p>
+  <p>Booking saya: <a href="/bookings"><%= bookingCount %></a></p>
+  <form class="form" method="POST" action="/profile">
+    <label>Nama lengkap<input name="fullName" value="<%= profile.UserProfile.fullName %>" required></label>
+    <label>Username<input name="username" value="<%= profile.username %>" required></label>
+    <label>Email<input type="email" name="email" value="<%= profile.email %>" required></label>
+    <label>Nomor telepon<input type="tel" name="phoneNumber" value="<%= profile.UserProfile.phoneNumber || '' %>"></label>
+    <label>Alamat<input name="address" value="<%= profile.UserProfile.address || '' %>"></label>
+    <button class="btn" type="submit">Simpan profil</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>
