@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' | Kang Pukul' : 'Kang Pukul' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">Kang Pukul</a>
+    <nav class="nav">
+      <a href="/services">Cari jasa</a>
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'seller') { %><a href="/services/manage">Kelola jasa</a><% } %>
+        <a href="/bookings">Booking</a>
+        <a href="/profile">Profil</a>
+        <a class="nav-user" href="/logout">Keluar (<%= currentUser.username %>)</a>
+      <% } else { %>
+        <a href="/login">Masuk</a>
+        <a class="btn btn-small" href="/register">Daftar</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <% if (msg) { %>
+    <div class="alert alert-<%= msgType %>" role="status"><%= msg %></div>
+  <% } %>

@@ -1,0 +1,28 @@
+<form class="filters" method="GET" action="<%= action %>">
+  <label>Cari
+    <input type="text" name="q" value="<%= filters.q %>" placeholder="Nama atau deskripsi">
+  </label>
+  <label>Kategori
+    <select name="categoryId">
+      <option value="">Semua kategori</option>
+      <% categories.forEach((c) => { %>
+        <option value="<%= c.id %>" <%= String(filters.categoryId) === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Harga maksimal
+    <input type="number" name="maxPrice" min="0" step="10000" value="<%= filters.maxPrice %>" placeholder="Contoh: 500000">
+  </label>
+  <label>Urutkan
+    <select name="sort">
+      <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Terbaru</option>
+      <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Harga termurah</option>
+      <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Harga termahal</option>
+      <option value="name_asc" <%= filters.sort === 'name_asc' ? 'selected' : '' %>>Nama A sampai Z</option>
+    </select>
+  </label>
+  <div class="filters-actions">
+    <button class="btn" type="submit">Terapkan</button>
+    <a class="btn btn-ghost" href="<%= action %>">Reset</a>
+  </div>
+</form>

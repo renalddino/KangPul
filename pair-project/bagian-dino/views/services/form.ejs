@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<section class="panel">
+  <h1><%= heading %></h1>
+  <% if (errors.length) { %>
+    <ul class="errors"><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+  <% } %>
+  <form method="POST" action="<%= action %>" class="form">
+    <label>Nama jasa
+      <input type="text" name="name" value="<%= service.name || '' %>">
+    </label>
+    <label>Deskripsi (10 sampai 500 karakter)
+      <textarea name="description" rows="4"><%= service.description || '' %></textarea>
+    </label>
+    <label>Harga per jam (Rupiah, minimal 10.000)
+      <input type="number" name="price" value="<%= service.price || '' %>" step="1000">
+    </label>
+    <label>URL gambar
+      <input type="text" name="imgUrl" value="<%= service.imgUrl || '' %>" placeholder="https://...">
+    </label>
+    <label>Area layanan (opsional)
+      <input type="text" name="location" value="<%= service.location || '' %>" placeholder="Contoh: Jakarta Selatan">
+    </label>
+    <label>Kategori
+      <select name="CategoryId">
+        <option value="">Pilih kategori</option>
+        <% categories.forEach((c) => { %>
+          <option value="<%= c.id %>" <%= String(service.CategoryId) === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <div class="filters-actions">
+      <button class="btn" type="submit">Simpan jasa</button>
+      <a class="btn btn-ghost" href="/services/manage">Batal</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

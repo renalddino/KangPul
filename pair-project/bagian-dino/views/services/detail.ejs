@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<article class="detail">
+  <img class="detail-img" src="<%= service.imgUrl %>" alt="<%= service.name %>">
+  <div class="detail-body">
+    <span class="pill"><%= service.Category.name %></span>
+    <h1><%= service.name %></h1>
+    <p><%= service.description %></p>
+    <% if (service.location) { %><p class="muted">Area layanan: <%= service.location %></p><% } %>
+    <p class="price big"><%= service.priceRupiah %> <span class="muted">per jam</span></p>
+    <p class="muted">Penyedia: <%= service.User.username %>
+      <% if (service.User.UserProfile && service.User.UserProfile.phoneNumber) { %>
+        , kontak <%= service.User.UserProfile.phoneNumber %>
+      <% } %>
+    </p>
+
+    <% if (currentUser && currentUser.role === 'buyer') { %>
+      <form method="POST" action="/services/<%= service.id %>/book" class="form booking-form">
+        <h2>Booking jasa ini</h2>
+        <label>Tanggal
+          <input type="date" name="bookingDate">
+        </label>
+        <label>Durasi (jam, 1 sampai 24)
+          <input type="number" name="durationHours" min="1" max="24" value="1">
+        </label>
+        <button class="btn" type="submit">Booking sekarang</button>
+      </form>
+    <% } else if (currentUser && currentUser.id === service.UserId) { %>
+      <a class="btn btn-ghost" href="/services/<%= service.id %>/edit">Edit jasa ini</a>
+    <% } else if (!currentUser) { %>
+      <p><a class="btn" href="/login">Masuk untuk booking</a></p>
+    <% } %>
+  </div>
+</article>
+<%- include('../partials/footer') %>

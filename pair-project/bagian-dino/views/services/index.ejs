@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<h1>Daftar jasa pengamanan</h1>
+<%- include('_filters') %>
+
+<% if (services.length === 0) { %>
+  <div class="empty">
+    <p>Belum ada jasa yang cocok dengan pencarianmu. Ubah kata kunci atau reset filter.</p>
+  </div>
+<% } else { %>
+  <p class="muted"><%= services.length %> jasa ditemukan</p>
+  <div class="card-grid">
+    <% services.forEach((s) => { %>
+      <article class="card">
+        <img src="<%= s.imgUrl %>" alt="<%= s.name %>" loading="lazy">
+        <div class="card-body">
+          <span class="pill"><%= s.Category.name %></span>
+          <h2><a href="/services/<%= s.id %>"><%= s.name %></a></h2>
+          <p><%= truncate(s.description, 90) %></p>
+          <% if (s.location) { %><p class="muted">Area: <%= s.location %></p><% } %>
+          <div class="card-foot">
+            <strong class="price"><%= s.priceRupiah %></strong>
+            <span class="muted">oleh <%= s.User.username %></span>
+          </div>
+          <a class="btn btn-block" href="/services/<%= s.id %>">Lihat detail</a>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>
