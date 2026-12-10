@@ -2,15 +2,15 @@ const express = require('express');
 const session = require('express-session');
 const path = require('path');
 const routes = require('./routes');
-const formatRupiah = require('./helpers/formatRupiah');
-const formatDate = require('./helpers/formatDate');
-const truncate = require('./helpers/truncate');
+const formatRupiah = require('../bagian-dino/helpers/formatRupiah');
+const formatDate = require('../bagian-dino/helpers/formatDate');
+const truncate = require('../bagian-dino/helpers/truncate');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', [path.join(__dirname, 'views'), path.join(__dirname, '../bagian-dino/views')]);
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));

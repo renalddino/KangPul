@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js",
+    "dev": "nodemon --legacy-watch --watch app.js --watch controllers --watch models --watch routes --watch views --watch ../bagian-dino/controllers --watch ../bagian-dino/models --watch ../bagian-dino/routes --watch ../bagian-dino/views app.js",
     "db:setup": "sequelize db:create && sequelize db:migrate && sequelize db:seed:all",
     "db:reset": "sequelize db:migrate:undo:all && sequelize db:migrate && sequelize db:seed:all"
   },
