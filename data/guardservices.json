@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Bodyguard Pribadi Harian",
+    "description": "Pengawal berpengalaman untuk menemani aktivitas harian Anda, dari rapat sampai makan malam.",
+    "price": 350000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ83HEk1DuHnx9tEFx_oiAodqu1ZYdGMriVTG9o8RFdg&s=10",
+    "location": "Jakarta Selatan",
+    "CategoryId": 1
+  },
+  {
+    "id": 2,
+    "name": "Pengawal VIP Perjalanan",
+    "description": "Pengawalan selama perjalanan dinas dalam kota, termasuk survei rute sebelum berangkat.",
+    "price": 500000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqtXwTkBzwR8qs6ISqeVsaz0756tOe8mzmH0zfzZz_GA&s=10",
+    "location": "Jakarta Pusat",
+    "CategoryId": 1
+  },
+  {
+    "id": 3,
+    "name": "Security Konser dan Festival",
+    "description": "Tim crowd control untuk acara musik dan festival dengan pengunjung ratusan orang.",
+    "price": 750000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTy3pL4bzk8Tq1eeErm2k4fc4JamOQOfENvsqZSCFP_w&s=10",
+    "location": "Jakarta Barat",
+    "CategoryId": 2
+  },
+  {
+    "id": 4,
+    "name": "Security Pernikahan",
+    "description": "Petugas berseragam rapi untuk menjaga kelancaran resepsi dan area parkir tamu.",
+    "price": 400000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3nYs08Jy-SZRX_7xz4TRLEbbKdrmpEAaF7FsLE5wzFw&s=10",
+    "location": "Tangerang",
+    "CategoryId": 2
+  },
+  {
+    "id": 5,
+    "name": "Penjaga Rumah Malam",
+    "description": "Satpam jaga malam untuk rumah atau ruko saat Anda bepergian, patroli tiap jam.",
+    "price": 200000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRq2znQR91CJjo7Z_fC5riMWSnZpWAx0S4ahXDQB60Yw&s=10",
+    "location": "Bekasi",
+    "CategoryId": 3
+  },
+  {
+    "id": 6,
+    "name": "Satpam Gudang dan Proyek",
+    "description": "Penjagaan area proyek dan gudang selama jam kerja maupun lembur.",
+    "price": 275000,
+    "imgUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXfKa9CIHLa-nF0uhcYvBtph1O0xj7QvwUjSu9cRpZ0eSnitITpbxFCQ0&s=10",
+    "location": "Depok",
+    "CategoryId": 3
+  }
+]

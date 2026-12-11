@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "UserId": 1,
+    "fullName": "Joko Solo",
+    "phoneNumber": "081234567890",
+    "address": "Jl. Bromo No. 1, Jakarta"
+  },
+  {
+    "id": 2,
+    "UserId": 2,
+    "fullName": "Bowo Sawit",
+    "phoneNumber": "080987654321",
+    "address": "Jl. Haji nawi No. 10, Jakarta"
+  }
+]

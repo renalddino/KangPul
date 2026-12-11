@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Jasa</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <form action="<%= action %>" method="post" class="form-box">
+            <p class="form-title"><%= title %></p>
+            <p>Nama jasa</p>
+            <input type="text" name="name" class="input" value="<%= data.name || '' %>">
+            <p>Deskripsi (10 sampai 500 karakter)</p>
+            <textarea name="description" rows="4" class="input"><%= data.description || '' %></textarea>
+            <p>Harga per jam (minimal 10.000)</p>
+            <input type="number" name="price" class="input" step="1000" value="<%= data.price || '' %>">
+            <p>URL gambar</p>
+            <input type="text" name="imgUrl" class="input" placeholder="https://..." value="<%= data.imgUrl || '' %>">
+            <p>Area layanan (opsional)</p>
+            <input type="text" name="location" class="input" value="<%= data.location || '' %>">
+            <p>Kategori</p>
+            <select name="CategoryId" class="input">
+                <option value="">Pilih kategori</option>
+                <% categories.forEach(el => { %>
+                    <option value="<%= el.id %>" <%= data.CategoryId === el.id ? 'selected' : '' %>><%= el.name %></option>
+                <% }) %>
+            </select>
+            <button type="submit">SUBMIT</button>
+            <small><a href="/services/manage">Batal</a></small>
+        </form>
+    </div>
+</body>
+</html>

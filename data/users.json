@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "username": "seller1",
+    "email": "seller@gmail.com",
+    "password": "password123",
+    "role": "seller"
+  },
+  {
+    "id": 2,
+    "username": "buyer1",
+    "email": "buyer@gmail.com",
+    "password": "password123",
+    "role": "buyer"
+  }
+]

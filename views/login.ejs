@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <form action="/login" method="post" class="form-box">
+            <p class="form-title">Login</p>
+            <p>Email</p>
+            <input type="text" name="email" class="input">
+            <p>Password</p>
+            <input type="password" name="password" class="input">
+            <button type="submit">LOGIN</button>
+            <small>Belum punya akun? <a href="/register">Register</a></small>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Jasa</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <div class="detail">
+            <img src="<%= data.imgUrl %>" alt="<%= data.name %>">
+            <div>
+                <small><%= data.Category.name %></small>
+                <h1><%= data.name %></h1>
+                <p><%= data.description %></p>
+                <% if (data.location) { %>
+                    <p>Area layanan: <%= data.location %></p>
+                <% } %>
+                <p class="price"><%= data.priceRupiah %> / jam</p>
+
+                <% if (user && user.role === 'buyer') { %>
+                    <form action="/bookings/add/<%= data.id %>" method="post" class="form-box" novalidate>
+                        <p class="form-title">Booking jasa ini</p>
+                        <p>Tanggal</p>
+                        <p class="input-error" id="booking-date-error" aria-live="polite" hidden>Input tidak valid</p>
+                        <input type="date" name="bookingDate" class="input" aria-describedby="booking-date-error" required>
+                        <p>Durasi (jam, 1 sampai 24)</p>
+                        <p class="input-error" id="duration-error" aria-live="polite" hidden>Input tidak valid</p>
+                        <input type="number" name="durationHours" class="input" min="1" max="24" value="1" aria-describedby="duration-error" required>
+                        <button type="submit">BOOKING</button>
+                    </form>
+                <% } else if (user && user.role === 'seller') { %>
+                    <a class="btn" href="/services/<%= data.id %>/edit">Edit Jasa Ini</a>
+                <% } else { %>
+                    <a class="btn" href="/login">Login untuk booking</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    <script>
+        const bookingForm = document.querySelector('.form-box');
+
+        if (bookingForm) {
+            const bookingDate = bookingForm.elements.bookingDate;
+            const durationHours = bookingForm.elements.durationHours;
+            const dateError = document.getElementById('booking-date-error');
+            const durationError = document.getElementById('duration-error');
+
+            function updateError(input, error, isValid) {
+                error.hidden = isValid;
+                input.setAttribute('aria-invalid', String(!isValid));
+                return isValid;
+            }
+
+            function validateBooking() {
+                const today = new Date();
+                const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+                    .toISOString()
+                    .slice(0, 10);
+                const validDate = Boolean(bookingDate.value) && bookingDate.value >= localToday;
+                const duration = Number(durationHours.value);
+                const validDuration = Number.isInteger(duration) && duration >= 1 && duration <= 24;
+
+                const dateIsValid = updateError(bookingDate, dateError, validDate);
+                const durationIsValid = updateError(durationHours, durationError, validDuration);
+                return dateIsValid && durationIsValid;
+            }
+
+            bookingForm.addEventListener('submit', event => {
+                if (!validateBooking()) {
+                    event.preventDefault();
+                }
+            });
+
+            bookingDate.addEventListener('input', () => {
+                if (!dateError.hidden) {
+                    validateBooking();
+                }
+            });
+            durationHours.addEventListener('input', () => {
+                if (!durationError.hidden) {
+                    validateBooking();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiket Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <div class="form-box ticket">
+            <p class="form-title">Tiket booking #<%= data.id %></p>
+            <img src="<%= qr %>" alt="QR code booking <%= data.id %>">
+            <p>Jasa: <%= data.GuardService.name %></p>
+            <p>Pemesan: <%= data.User.username %></p>
+            <p>Tanggal: <%= formatDate(data.bookingDate) %></p>
+            <p>Durasi: <%= data.durationHours %> jam</p>
+            <p>Total: <%= formatRp(data.totalPrice) %></p>
+            <p>Status: <%= data.status %></p>
+            <small><a href="/bookings">Kembali</a></small>
+        </div>
+    </div>
+</body>
+</html>

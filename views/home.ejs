@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kang Pukul</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <div class="hero">
+            <div>
+                <h1>Butuh penjaga malam ini? Pesan sekarang, datang sesuai jadwal.</h1>
+                <p>Kang Pukul mempertemukan kamu dengan jasa pengamanan: pengawal pribadi, security acara, sampai penjaga rumah. Pilih jasa, tentukan tanggal dan durasi, lalu tunjukkan tiket QR saat petugas tiba.</p>
+                <a class="btn" href="/services">Lihat Daftar Jasa</a>
+                <% if (!user) { %>
+                    <a class="btn btn-ghost" href="/register">Buat Akun</a>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <h3>Untuk pembeli</h3>
+                <p>Cari jasa berdasarkan kategori atau anggaran, bandingkan harga, lalu booking dari halaman detail. Tiket QR muncul setelah booking dibuat.</p>
+            </div>
+            <div>
+                <h3>Untuk seller</h3>
+                <p>Kelola daftar jasa pengamanan, atur harga, dan konfirmasi booking yang masuk dari satu tempat.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

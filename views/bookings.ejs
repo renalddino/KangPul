@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <h2><%= user.role === 'seller' ? 'Semua Booking' : 'Booking Saya' %></h2>
+
+        <% if (data.length > 0) { %>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Jasa</th>
+                            <th>Kategori</th>
+                            <th>Pemesan</th>
+                            <th>Tanggal</th>
+                            <th>Durasi</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% data.forEach((el, i) => { %>
+                            <tr>
+                                <td><%= i + 1 %></td>
+                                <td><a href="/services/<%= el.GuardService.id %>"><%= el.GuardService.name %></a></td>
+                                <td><%= el.GuardService.Category.name %></td>
+                                <td><%= el.User.username %></td>
+                                <td><%= formatDate(el.bookingDate) %></td>
+                                <td><%= el.durationHours %> jam</td>
+                                <td><%= formatRp(el.totalPrice) %></td>
+                                <td><span class="status <%= el.status %>"><%= el.status %></span></td>
+                                <td>
+                                    <a href="/bookings/<%= el.id %>/ticket">tiket QR</a>
+                                    <% if (user.role === 'seller' && el.status === 'pending') { %>
+                                        |
+                                        <form action="/bookings/<%= el.id %>/confirm" method="post" class="inline">
+                                            <button type="submit" class="link-btn">konfirmasi</button>
+                                        </form>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <p>Belum ada booking.</p>
+        <% } %>
+    </div>
+</body>
+</html>

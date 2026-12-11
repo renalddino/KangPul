@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Jasa</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <p>Klik <a href="/services/add">Add</a> untuk menambah jasa baru</p>
+
+        <%- include('filter') %>
+
+        <% if (data.length > 0) { %>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Gambar</th>
+                            <th>Nama Jasa</th>
+                            <th>Kategori</th>
+                            <th>Area</th>
+                            <th>Harga</th>
+                            <th>Dibuat</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% data.forEach((el, i) => { %>
+                            <tr>
+                                <td><%= i + 1 %></td>
+                                <td><img class="thumb" src="<%= el.imgUrl %>" alt="<%= el.name %>"></td>
+                                <td><a href="/services/<%= el.id %>"><%= el.name %></a></td>
+                                <td><%= el.Category.name %></td>
+                                <td><%= el.location || '-' %></td>
+                                <td><%= el.priceRupiah %></td>
+                                <td><%= formatDate(el.createdAt) %></td>
+                                <td>
+                                    <a href="/services/<%= el.id %>/edit">edit</a> |
+                                    <form action="/services/<%= el.id %>/delete" method="post" class="inline">
+                                        <button type="submit" class="link-btn">delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <p>Belum ada jasa. Tambahkan jasa pertama supaya pembeli bisa mulai booking.</p>
+        <% } %>
+    </div>
+</body>
+</html>

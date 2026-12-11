@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <form action="/profile" method="post" class="form-box">
+            <p class="form-title">Profil Saya</p>
+            <small><%= data.username %> (<%= data.role %>) - <%= data.email %></small>
+            <p>Nama lengkap</p>
+            <input type="text" name="fullName" class="input" value="<%= data.UserProfile.fullName || '' %>">
+            <p>Nomor telepon</p>
+            <input type="text" name="phoneNumber" class="input" value="<%= data.UserProfile.phoneNumber || '' %>">
+            <p>Alamat</p>
+            <input type="text" name="address" class="input" value="<%= data.UserProfile.address || '' %>">
+            <button type="submit">SIMPAN</button>
+        </form>
+    </div>
+</body>
+</html>

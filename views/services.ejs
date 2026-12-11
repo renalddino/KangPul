@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Jasa</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="content">
+        <%- include('navbar') %>
+
+        <%- include('filter') %>
+
+        <% if (data.length > 0) { %>
+            <p><%= data.length %> jasa ditemukan</p>
+            <div class="grid">
+                <% data.forEach(el => { %>
+                    <div class="card">
+                        <img src="<%= el.imgUrl %>" alt="<%= el.name %>">
+                        <div class="card-body">
+                            <small><%= el.Category.name %></small>
+                            <h3><a href="/services/<%= el.id %>"><%= el.name %></a></h3>
+                            <p><%= shortText(el.description) %></p>
+                            <% if (el.location) { %>
+                                <p>Area: <%= el.location %></p>
+                            <% } %>
+                            <p class="price"><%= el.priceRupiah %> / jam</p>
+                            <a class="btn" href="/services/<%= el.id %>">Lihat Detail</a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p>Belum ada jasa yang cocok dengan pencarianmu.</p>
+        <% } %>
+    </div>
+</body>
+</html>
